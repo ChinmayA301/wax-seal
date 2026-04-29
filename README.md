@@ -27,6 +27,17 @@ Every sealed artifact carries a cryptographically-signed **seal envelope** that 
 
 When a seal is broken, **everyone downstream sees it immediately**.
 
+### Demo Screenshots
+
+<p align="center">
+  <img src="./docs/assets/demo-documents.png" alt="Documents Dashboard" width="400" />
+  <img src="./docs/assets/demo-state-machine.png" alt="State Machine Explorer" width="400" />
+</p>
+<p align="center">
+  <img src="./docs/assets/demo-threats.png" alt="Threats Mitigation" width="400" />
+  <img src="./docs/assets/demo-cli.png" alt="CLI Integration" width="400" />
+</p>
+
 ---
 
 ## Architecture
@@ -78,7 +89,7 @@ state-machine      security          react                       │
 
 ```bash
 # Clone and install
-git clone https://github.com/YOUR_USERNAME/wax-seal.git
+git clone https://github.com/ChinmayA301/wax-seal.git
 cd wax-seal
 npm install
 
@@ -193,4 +204,4 @@ npm run clean
 
 ## License
 
-MIT © [Chinmay Arora](https://github.com/YOUR_USERNAME)
+MIT © [Chinmay Arora](https://github.com/ChinmayA301)

@@ -1,16 +1,17 @@
 import { useState } from "react";
+import type {
+  SealState,
+  SealHistoryEntry,
+  ThreatDefinition,
+} from "@wax-seal/types";
 import {
   SEAL_STATES,
   SEAL_TRANSITIONS,
-  type SealState,
-  type SealHistoryEntry,
 } from "@wax-seal/types";
 import {
   THREATS,
-  type ThreatDefinition,
 } from "@wax-seal/security";
 import {
-  canTransition,
   getValidEvents,
   getValidTransitions,
   isTerminalState,
@@ -207,7 +208,7 @@ function DocumentsTab() {
 function StateMachineTab() {
   const [activeState, setActiveState] = useState<SealState>("DRAFT");
   const activeInfo = SEAL_STATES[activeState];
-  const events = getValidEvents(activeState);
+  const _events = getValidEvents(activeState);
   const targets = getValidTransitions(activeState);
 
   const positions: Record<SealState, { x: number; y: number }> = {

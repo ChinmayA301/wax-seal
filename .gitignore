@@ -10,3 +10,5 @@ _e2e_test/
 # Key files — never commit
 *.pem
 ~/.wax-seal/
+.vercel
+.env*.local
