@@ -1,0 +1,25 @@
+{
+  "name": "@wax-seal/state-machine",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "XState v5 state machine for Wax Seal lifecycle management",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@wax-seal/types": "0.1.0",
+    "xstate": "^5.18.0"
+  },
+  "license": "MIT",
+  "author": "Chinmay Arora"
+}

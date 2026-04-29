@@ -1,0 +1,14 @@
+{
+  "name": "@wax-seal/security",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Threat model, test vectors, and envelope validators for the Wax Seal Framework",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "files": ["dist", "docs"],
+  "scripts": { "build": "tsc -p tsconfig.json", "clean": "rm -rf dist" },
+  "dependencies": { "@wax-seal/types": "0.1.0" },
+  "license": "MIT",
+  "author": "Chinmay Arora"
+}

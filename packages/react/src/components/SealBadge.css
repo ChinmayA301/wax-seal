@@ -1,0 +1,274 @@
+/* ============================================================
+   WAX SEAL REACT — COMPONENT STYLES
+   CSS Modules for all seal components
+   ============================================================ */
+
+/* Fonts */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif&display=swap');
+
+/* CSS Custom Properties for theming */
+:root {
+  --ws-text-primary: #e5e5e5;
+  --ws-text-secondary: #888;
+  --ws-text-tertiary: #666;
+  --ws-bg-primary: transparent;
+  --ws-bg-secondary: #111;
+  --ws-bg-tertiary: #0a0a0a;
+  --ws-border-primary: #333;
+  --ws-border-secondary: #222;
+  --ws-font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ws-font-mono: 'IBM Plex Mono', 'SF Mono', 'Fira Code', monospace;
+  --ws-font-serif: 'Instrument Serif', Georgia, serif;
+}
+
+/* Light mode overrides */
+@media (prefers-color-scheme: light) {
+  :root {
+    --ws-text-primary: #1a1a1a;
+    --ws-text-secondary: #555;
+    --ws-text-tertiary: #888;
+    --ws-bg-primary: transparent;
+    --ws-bg-secondary: #f5f5f5;
+    --ws-bg-tertiary: #eee;
+    --ws-border-primary: #ddd;
+    --ws-border-secondary: #ccc;
+  }
+}
+
+/* Seal pulse animation */
+@keyframes sealPulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(220, 38, 38, 0.2); }
+  50% { box-shadow: 0 0 20px rgba(220, 38, 38, 0.4); }
+}
+
+/* ── SealBadge ────────────────────────────────────── */
+
+.sealBadge {
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.sealBadge--pulse {
+  animation: sealPulse 2s ease-in-out infinite;
+}
+
+/* ── DocumentCard ─────────────────────────────────── */
+
+.documentCard {
+  padding: 16px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--ws-border-primary);
+  background: var(--ws-bg-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.documentCard:hover {
+  border-color: var(--ws-text-tertiary);
+}
+
+.documentCard--selected {
+  border-width: 2px;
+}
+
+.documentCard__title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ws-text-primary);
+  margin-bottom: 4px;
+  font-family: var(--ws-font-sans);
+}
+
+.documentCard__subtitle {
+  font-size: 11px;
+  color: var(--ws-text-secondary);
+  font-family: var(--ws-font-mono);
+}
+
+.documentCard__tags {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.documentCard__tag {
+  font-size: 9px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-family: var(--ws-font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.documentCard__tag--state {
+  /* color and background set inline from state color */
+}
+
+.documentCard__tag--neutral {
+  background: var(--ws-bg-tertiary);
+  color: var(--ws-text-secondary);
+}
+
+.documentCard__tag--ai {
+  background: rgba(245, 158, 11, 0.13);
+  color: #F59E0B;
+}
+
+/* ── HistoryTimeline ──────────────────────────────── */
+
+.historyTimeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.historyTimeline__entry {
+  display: flex;
+  gap: 12px;
+  position: relative;
+}
+
+.historyTimeline__track {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 20px;
+}
+
+.historyTimeline__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.historyTimeline__dot--active {
+  border-width: 2px;
+  border-style: solid;
+}
+
+.historyTimeline__line {
+  width: 1px;
+  flex: 1;
+  background: var(--ws-border-primary);
+  min-height: 24px;
+}
+
+.historyTimeline__content {
+  flex: 1;
+}
+
+.historyTimeline__label {
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--ws-font-sans);
+}
+
+.historyTimeline__meta {
+  font-size: 10px;
+  color: var(--ws-text-tertiary);
+  font-family: var(--ws-font-mono);
+  margin-top: 2px;
+}
+
+/* ── StateMachineView ─────────────────────────────── */
+
+.stateMachineView {
+  overflow-x: auto;
+  padding: 8px 0;
+}
+
+.stateMachineView__svg {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  min-height: 200px;
+}
+
+.stateMachineView__node {
+  cursor: pointer;
+}
+
+.stateMachineView__label {
+  font-family: var(--ws-font-mono);
+}
+
+/* ── SchemaViewer ─────────────────────────────────── */
+
+.schemaViewer__toggle {
+  background: none;
+  border: 1px solid var(--ws-border-primary);
+  color: var(--ws-text-secondary);
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 11px;
+  cursor: pointer;
+  font-family: var(--ws-font-mono);
+  transition: all 0.15s ease;
+}
+
+.schemaViewer__toggle:hover {
+  border-color: var(--ws-text-tertiary);
+  color: var(--ws-text-primary);
+}
+
+.schemaViewer__pre {
+  margin-top: 10px;
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--ws-bg-tertiary);
+  border: 1px solid var(--ws-border-secondary);
+  font-size: 10px;
+  line-height: 1.6;
+  color: var(--ws-text-secondary);
+  font-family: var(--ws-font-mono);
+  overflow: auto;
+  max-height: 400px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ── ThreatModelView ──────────────────────────────── */
+
+.threatModelView {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.threatCard {
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--ws-bg-secondary);
+  border: 1px solid var(--ws-border-secondary);
+  transition: border-color 0.15s ease;
+}
+
+.threatCard:hover {
+  border-color: var(--ws-text-tertiary);
+}
+
+.threatCard__name {
+  font-size: 12px;
+  font-weight: 600;
+  color: #EF4444;
+  font-family: var(--ws-font-sans);
+  margin-bottom: 4px;
+}
+
+.threatCard__mitigation {
+  font-size: 11px;
+  color: var(--ws-text-secondary);
+  font-family: var(--ws-font-sans);
+  line-height: 1.5;
+}

@@ -1,0 +1,21 @@
+{
+  "name": "@wax-seal/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "CLI tool for signing, verifying, and managing Wax Seal envelopes",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": { "wax-seal": "./dist/index.js" },
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "files": ["dist"],
+  "scripts": { "build": "tsc -p tsconfig.json", "clean": "rm -rf dist" },
+  "dependencies": {
+    "@wax-seal/types": "0.1.0",
+    "@wax-seal/state-machine": "0.1.0",
+    "@wax-seal/security": "0.1.0",
+    "commander": "^12.0.0",
+    "chalk": "^5.3.0"
+  },
+  "license": "MIT",
+  "author": "Chinmay Arora"
+}

@@ -1,0 +1,29 @@
+{
+  "name": "wax-seal",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Wax Seal Cybersecurity Framework — visible trust provenance for digital artifacts",
+  "author": "Chinmay Arora",
+  "license": "MIT",
+  "workspaces": [
+    "packages/types",
+    "packages/state-machine",
+    "packages/security",
+    "packages/cli",
+    "packages/react",
+    "demo"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit -p packages/types/tsconfig.json && tsc --noEmit -p packages/state-machine/tsconfig.json && tsc --noEmit -p packages/security/tsconfig.json && tsc --noEmit -p packages/cli/tsconfig.json && tsc --noEmit -p packages/react/tsconfig.json",
+    "clean": "rm -rf packages/*/dist"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0",
+    "@types/node": "^22.0.0"
+  }
+}
