@@ -35,7 +35,7 @@ export function validateEnvelope(envelope: SealEnvelope): ValidationResult {
     errors.push("identity.issuer_type is required");
   }
   if (!envelope.identity.org?.trim()) {
-    errors.push("identity.org is required");
+    warnings.push("identity.org is not set (recommended for organizational attribution)");
   }
 
   // Integrity validation

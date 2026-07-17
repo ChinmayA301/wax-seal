@@ -4,6 +4,7 @@
 // ============================================================
 
 import { Command } from "commander";
+import { printError } from "./output.js";
 import { initCommand } from "./commands/init.js";
 import { sealCommand } from "./commands/seal.js";
 import { verifyCommand } from "./commands/verify.js";
@@ -25,4 +26,9 @@ program.addCommand(inspectCommand);
 program.addCommand(breakCommand);
 program.addCommand(resealCommand);
 
-program.parse();
+try {
+  program.parse();
+} catch (err) {
+  printError((err as Error).message);
+  process.exitCode = 1;
+}

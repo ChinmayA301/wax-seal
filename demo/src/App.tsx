@@ -12,7 +12,6 @@ import {
   THREATS,
 } from "@wax-seal/security";
 import {
-  getValidEvents,
   getValidTransitions,
   isTerminalState,
 } from "@wax-seal/state-machine";
@@ -208,7 +207,6 @@ function DocumentsTab() {
 function StateMachineTab() {
   const [activeState, setActiveState] = useState<SealState>("DRAFT");
   const activeInfo = SEAL_STATES[activeState];
-  const _events = getValidEvents(activeState);
   const targets = getValidTransitions(activeState);
 
   const positions: Record<SealState, { x: number; y: number }> = {

@@ -67,6 +67,15 @@ describe("Envelope Validation", () => {
     expect(result.warnings.length).toBeGreaterThan(0);
   });
 
+  it("treats a missing org as a warning, not a hard error (individual issuers)", () => {
+    const env = createValidEnvelope();
+    env.identity.org = "";
+    const result = validateEnvelope(env);
+    expect(result.valid).toBe(true);
+    expect(result.errors).toHaveLength(0);
+    expect(result.warnings.some((w) => w.includes("identity.org"))).toBe(true);
+  });
+
   it("errors when COUNTERSIGNED state has no countersigners", () => {
     const env = createValidEnvelope();
     env.visibility.seal_state = "COUNTERSIGNED";

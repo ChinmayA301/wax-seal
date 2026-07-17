@@ -96,8 +96,19 @@ export function writeSealFile(doc: SealDocument, outputPath: string): void {
  * Read a seal document from a .seal.json file.
  */
 export function readSealFile(path: string): SealDocument {
-  const raw = readFileSync(path, "utf-8");
-  return JSON.parse(raw) as SealDocument;
+  let raw: string;
+  try {
+    raw = readFileSync(path, "utf-8");
+  } catch {
+    throw new Error(
+      `Seal envelope not found: ${path}\n  Run 'wax-seal seal <file> --issuer <name>' to create one, or pass --seal <path>.`
+    );
+  }
+  try {
+    return JSON.parse(raw) as SealDocument;
+  } catch {
+    throw new Error(`Seal envelope is not valid JSON: ${path}`);
+  }
 }
 
 /**

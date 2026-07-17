@@ -96,7 +96,7 @@ npm install
 # Build all packages
 npm run build
 
-# Run tests (30 tests across state-machine + security)
+# Run tests (33 tests across state-machine, security, and CLI)
 npm test
 
 # Launch the interactive demo
