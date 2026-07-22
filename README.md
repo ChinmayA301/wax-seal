@@ -6,6 +6,8 @@
 
 Combines cryptographic integrity with interpretable seal states.
 
+**Project essay:** [Wax Seal Cybersecurity: Designing Trust, Provenance, and Tamper Evidence](https://app.chinmayarora.com/blog/wax-seal-cybersecurity/)
+
 [![CI](https://github.com/ChinmayA301/wax-seal/actions/workflows/ci.yml/badge.svg)](https://github.com/ChinmayA301/wax-seal/actions/workflows/ci.yml)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.5+-3178c6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![XState](https://img.shields.io/badge/XState-v5-2c3e50?style=flat-square)](https://xstate.js.org/)
