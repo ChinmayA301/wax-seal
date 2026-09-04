@@ -3,6 +3,5 @@
   "buildCommand": "npm run build -w packages/types && npm run build -w packages/state-machine && npm run build -w packages/security && npm run build -w packages/cli && npm run build -w packages/react && cd demo && npx vite build",
   "outputDirectory": "demo/dist",
   "installCommand": "npm install",
-  "framework": null,
-  "ignoreCommand": "exit 0"
+  "framework": null
 }
